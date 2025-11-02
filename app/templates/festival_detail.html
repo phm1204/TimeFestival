@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ festival['축제명'] }} | 축제 추천</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-header-bg">
+        <div class="flex justify-between w-full max-w-7xl px-8 pt-4">
+            <a href="{{ url_for('home') }}" class="text-white hover:underline">
+                <i class="bi bi-arrow-left"></i> 뒤로가기
+            </a>
+            <nav class="flex space-x-3 items-center text-white">
+                {% if current_user.is_authenticated %}
+                    <span class="text-sm font-medium text-white/90">{{ current_user.username }}님</span>
+                    <a href="{{ url_for('logout') }}" class="px-2 py-1 bg-white/20 text-white text-xs rounded-lg hover:bg-white/30 transition">로그아웃</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="px-3 py-1 bg-white text-sm rounded-lg font-semibold hover:bg-gray-100 transition" style="color: #003d82;">로그인</a>
+                {% endif %}
+            </nav>
+        </div>
+    </div>
+
+    <div class="container mx-auto py-12">
+        <div class="bg-white rounded-xl shadow-lg p-8 max-w-4xl mx-auto">
+            <div class="flex justify-between items-start mb-6">
+                <h1 class="text-4xl font-bold text-gray-800">{{ festival['축제명'] }}</h1>
+                {% if current_user.is_authenticated %}
+                    <button class="heart-btn active" onclick="alert('찜 기능은 메인 페이지에서 사용 가능합니다')">
+                        <i class="bi bi-heart-fill"></i>
+                    </button>
+                {% endif %}
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="tag">{{ festival['축제유형'] | default('기타') }}</span>
+                    </div>
+                    <p class="text-lg text-gray-600 mb-4">
+                        <i class="bi bi-geo-alt"></i> {{ festival['시도명'] }} | {{ festival.get('개최장소', '미정') }}
+                    </p>
+                    <p class="text-gray-700">
+                        <i class="bi bi-calendar"></i> {{ festival.get('시작일_월', '') }}월 {{ festival.get('시작일_일', '') }}일 ~ 
+                        {{ festival.get('종료일_월', '') }}월 {{ festival.get('종료일_일', '') }}일
+                    </p>
+                    {% if festival.get('최초개최년도', '') %}
+                        <p class="text-gray-700 mt-2">
+                            <i class="bi bi-star"></i> 최초개최: {{ festival['최초개최년도'] }}년
+                        </p>
+                    {% endif %}
+                </div>
+                
+                <div class="rounded-lg p-6" style="background-color: #E8F0F7;">
+                    <h3 class="text-lg font-semibold mb-4" style="color: #003d82;">축제 정보</h3>
+                    <div class="space-y-3">
+                        <p>
+                            <span class="font-semibold">예산:</span> 
+                            <span style="color: #0056b3;">{{ festival.get('예산(백만원) 합계', '미정') }}</span> 백만원
+                        </p>
+                        <p>
+                            <span class="font-semibold">2023년 방문객:</span> 
+                            <span style="color: #0056b3;">{{ festival.get('방문객수(2023년) 합계', '미정') }}</span> 명
+                        </p>
+                        <div class="pt-4" style="border-top: 1px solid #DBEAFE;">
+                            <p class="text-xl font-bold" style="color: #003d82;">
+                                추천 점수: 
+                                <span style="color: #003d82;">{{ festival.get('추천점수', 0) }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+

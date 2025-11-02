@@ -1,0 +1,9 @@
+flask
+pandas
+numpy
+openpyxl
+plotly
+jinja2
+mysqlclient
+Flask-Login
+Flask-MySQLdb 
